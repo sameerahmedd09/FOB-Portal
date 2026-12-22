@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOB Portal - November 2026</title>
+<style>
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:radial-gradient(800px 380px at 20% 0%,rgba(34,211,238,.10),transparent 60%),#070d1a;color:#e5e7eb;font-family:Arial,sans-serif}
+.wrap{max-width:1020px;margin:auto;padding:22px 16px 34px}
+.eyebrow{color:#22d3ee;letter-spacing:4px;font-weight:900;font-size:14px}
+h1{font-size:42px;margin:8px 0}
+.sub{color:#94a3b8;font-size:17px;line-height:1.45;max-width:620px}
+.sample{display:inline-block;margin-top:16px;padding:9px 15px;border:1px solid #a16207;border-radius:999px;background:rgba(245,158,11,.10);color:#fbbf24;font-weight:700;font-size:14px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.card{background:#0f1a2e;border:1px solid #263650;border-radius:20px;padding:18px;margin-top:14px}
+.kpi{background:#0f1a2e;border:1px solid #263650;border-radius:20px;padding:18px;min-width:0}
+.kpiTop{display:flex;justify-content:space-between;gap:8px;color:#94a3b8;font-size:13px;font-weight:700;letter-spacing:.4px}
+.kpiIcon{font-size:21px}
+.kpiValue{font-family:ui-monospace,Consolas,monospace;font-size:34px;font-weight:900;margin:12px 0 7px;white-space:nowrap}
+.kpiSub{font-family:ui-monospace,Consolas,monospace;color:#94a3b8;font-size:14px}
+.cyan{color:#22d3ee}.indigo{color:#818cf8}.amber{color:#fbbf24}.green{color:#34d399}
+.searchBox{position:relative}
+.searchBox span{position:absolute;left:16px;top:13px;color:#94a3b8;font-size:21px}
+input,select{width:100%;padding:15px 16px;border-radius:15px;border:1px solid #334155;background:#0a1424;color:#e5e7eb;font-size:16px;outline:none}
+input{padding-left:46px}
+select{margin-top:12px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;cursor:pointer}
+.chip{padding:10px 17px;border-radius:999px;border:1px solid #334155;background:transparent;color:#94a3b8;font-weight:700}
+.chip.active{background:#22d3ee;border-color:#22d3ee;color:#ffffff}
+.charts{display:grid;grid-template-columns:1fr;gap:0}
+.titleRow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h2{margin:0;font-size:24px}
+.help{color:#94a3b8;margin:9px 0 18px}
+.toggle{display:flex;border:1px solid #334155;border-radius:999px;padding:3px}
+.toggle button{border:0;background:transparent;color:#94a3b8;padding:8px 15px;border-radius:999px;font-weight:800}
+.toggle button.active{background:#22d3ee;color:#ffffff}
+.barRow{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;margin:9px 0;cursor:pointer}
+.barLabel{text-align:right;color:#cbd5e1;font-size:14px;line-height:1.2;overflow-wrap:break-word}
+.track{height:30px;min-width:0}
+.bar{height:30px;border-radius:7px;min-width:4px;transition:width .5s ease}
+.axis{margin:8px 0 0 116px;padding-top:8px;border-top:1px solid #263650;display:flex;justify-content:space-between;color:#94a3b8;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.donutWrap{position:relative;width:230px;height:230px;margin:24px auto}
+.donut{width:230px;height:230px;border-radius:50%}
+.donut:after{content:"";position:absolute;inset:38px;background:#0f1a2e;border-radius:50%}
+.donutCenter{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center}
+.donutCenter b{font-family:ui-monospace,Consolas,monospace;font-size:31px}
+.donutCenter small{display:block;color:#94a3b8;letter-spacing:1px;margin-top:4px}
+.legendRow{display:grid;grid-template-columns:16px 1fr auto 46px;gap:10px;align-items:center;padding:8px 0;font-size:16px}
+.swatch{width:15px;height:15px;border-radius:4px}
+.legendAmt{font-family:ui-monospace,Consolas,monospace;color:#94a3b8}
+.legendPct{font-family:ui-monospace,Consolas,monospace;color:#94a3b8;text-align:right}
+.insight{background:#13263f;border-radius:15px;padding:16px;color:#94a3b8;font-size:16px;line-height:1.5}
+.insight b{color:#ffffff;font-family:ui-monospace,Consolas,monospace}
+.insight .arrow{color:#34d399;font-weight:900;margin-right:8px}
+.ordersHead{display:flex;justify-content:space-between;align-items:center}
+.count{font-family:ui-monospace,Consolas,monospace;color:#94a3b8}
+.sortChips{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.sortChip{padding:9px 16px;border-radius:999px;border:1px solid #334155;background:transparent;color:#94a3b8;font-weight:700}
+.sortChip.active{background:#22d3ee;border-color:#22d3ee;color:#ffffff}
+.orders{display:grid;grid-template-columns:1fr;gap:13px}
+.order{background:#16263f;border:1px solid #2b3f5f;border-radius:19px;padding:17px;min-width:0}
+.orderTop{display:flex;justify-content:space-between;gap:14px}
+.orderTop>div{min-width:0}
+.po{font-family:ui-monospace,Consolas,monospace;color:#22d3ee;font-size:15px}
+.millName{font-size:22px;font-weight:900;margin:6px 0 3px;overflow-wrap:break-word}
+.fabric{color:#94a3b8;overflow-wrap:break-word}
+.amountBox{text-align:right;flex-shrink:0}
+.amount{font-family:ui-monospace,Consolas,monospace;font-size:23px;font-weight:900}
+.fobLabel{color:#94a3b8;font-family:ui-monospace,Consolas,monospace;font-size:13px;margin-top:5px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:16px 0 13px}
+.stat{background:#0a1424;border-radius:14px;padding:13px 6px;text-align:center;min-width:0}
+.stat b{display:block;font-family:ui-monospace,Consolas,monospace;font-size:19px}
+.stat span{color:#94a3b8;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.status{display:inline-flex;padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px}
+.shipped{background:rgba(52,211,153,.14);color:#34d399}
+.production{background:rgba(251,191,36,.14);color:#fbbf24}
+.booked{background:rgba(34,211,238,.13);color:#22d3ee}
+.footerTotal{margin-top:14px;background:#13263f;border-radius:15px;padding:16px;font-family:ui-monospace,Consolas,monospace;color:#94a3b8;line-height:1.55}
+.footerTotal b{color:#22d3ee}
+.empty{color:#94a3b8;text-align:center;padding:28px}
+@media(min-width:760px){
+.kpis{grid-template-columns:repeat(4,1fr)}
+.charts{grid-template-columns:1.25fr .85fr;gap:14px}
+.orders{grid-template-columns:1fr 1fr}
+h1{font-size:50px}
+}
+@media(max-width:430px){
+.kpiValue{font-size:28px}
+.barRow{grid-template-columns:88px 1fr}
+.axis{margin-left:100px}
+.amount{font-size:20px}
+.stat b{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">FOB PORTAL</div>
+<h1>November 2026</h1>
+<div class="sub">Mill-wise FOB orders, quantity aur rates - ek hi screen par.</div>
+<div class="sample">Sample data - asal file par real numbers aayenge</div>
+
+<div class="kpis">
+<div class="kpi"><div class="kpiTop"><span>TOTAL FOB VALUE</span><span class="kpiIcon cyan">$</span></div><div class="kpiValue cyan" id="kFob">$0</div><div class="kpiSub" id="kFobSub">$0</div></div>
+<div class="kpi"><div class="kpiTop"><span>TOTAL QUANTITY</span><span class="kpiIcon indigo">&#10697;</span></div><div class="kpiValue indigo" id="kQty">0</div><div class="kpiSub" id="kQtySub">0 meters</div></div>
+<div class="kpi"><div class="kpiTop"><span>ACTIVE MILLS</span><span class="kpiIcon amber">&#9638;</span></div><div class="kpiValue amber" id="kMills">0</div><div class="kpiSub" id="kOrders">0 orders in view</div></div>
+<div class="kpi"><div class="kpiTop"><span>AVERAGE RATE</span><span class="kpiIcon green">&#9684;</span></div><div class="kpiValue green" id="kAvg">$0</div><div class="kpiSub">per meter, weighted</div></div>
+</div>
+
+<div class="card">
+<div class="searchBox"><span>&#8981;</span><input id="q" placeholder="Mill, fabric, PO ya buyer search karo..."></div>
+<select id="mill"><option value="">All Mills</option></select>
+<div class="chips">
+<button class="chip" data-status="All" onclick="setStatus('All')">Sab Orders</button>
+<button class="chip" data-status="Shipped" onclick="setStatus('Shipped')">Shipped</button>
+<button class="chip" data-status="In Production" onclick="setStatus('In Production')">In Production</button>
+<button class="chip" data-status="Booked" onclick="setStatus('Booked')">Booked</button>
+</div>
+</div>
+
+<div class="charts">
+<div class="card">
+<div class="titleRow"><h2>Mill-wise FOB Value</h2>
+<div class="toggle">
+<button data-metric="fob" onclick="setMetric('fob')">FOB $</button>
+<button data-metric="qty" onclick="setMetric('qty')">Qty m</button>
+</div></div>
+<div class="help">Bar par tap karo, usi mill ke orders reh jayenge.</div>
+<div id="millChart"></div><div class="axis" id="axis"></div>
+</div>
+
+<div class="card">
+<h2>Status-wise FOB</h2>
+<div class="donutWrap"><div class="donut" id="donut"></div>
+<div class="donutCenter"><div><b id="donutTotal">$0</b><small>TOTAL FOB</small></div></div></div>
+<div id="legend"></div>
+</div>
+</div>
+
+<div class="card"><div class="insight" id="insight"></div></div>
+
+<div class="card">
+<div class="ordersHead"><h2>Orders</h2><div class="count" id="orderCount">18 / 18</div></div>
+<div class="sortChips">
+<button class="sortChip" data-sort="fob" onclick="setSort('fob')">FOB $ &#8597;</button>
+<button class="sortChip" data-sort="qty" onclick="setSort('qty')">Qty &#8597;</button>
+<button class="sortChip" data-sort="rate" onclick="setSort('rate')">Rate &#8597;</button>
+<button class="sortChip" data-sort="mill" onclick="setSort('mill')">Mill &#8597;</button>
+</div>
+<div class="orders" id="orders"></div>
+<div class="footerTotal" id="footerTotal"></div>
+</div>
+</div>
+
+<script>
+const DATA=[
+["PO-2611","USA","Nishat Mills","Cotton Poplin 133x72",184000,1.92,"04 Nov","Shipped"],
+["PO-2613","USA","Artistic Milliners","Denim 12 oz Stretch",96000,3.64,"06 Nov","Shipped"],
+["PO-2616","Spain","Soorty","Denim 10.5 oz Rigid",104000,3.22,"09 Nov","Shipped"],
+["PO-2624","USA","Soorty","Twill Denim 9 oz",110500,2.96,"29 Nov","Booked"],
+["PO-2612","Germany","Gul Ahmed","Twill 20x16 / 128x60",142500,2.18,"18 Nov","In Production"],
+["PO-2614","UK","Al-Karam","Jersey 30s Combed",118000,2.41,"21 Nov","In Production"],
+["PO-2623","Germany","Artistic Milliners","Denim 11 oz Comfort",83000,3.41,"20 Nov","In Production"],
+["PO-2622","UK","Sapphire","Poplin Stretch 40x40",127000,1.95,"13 Nov","Shipped"],
+["PO-2618","Canada","Masood Textile","Fleece 280 GSM",72000,3.05,"25 Nov","Booked"],
+["PO-2619","UAE","Gul Ahmed","Cambric 60x60",156000,1.38,"11 Nov","Shipped"],
+["PO-2625","Poland","Masood Textile","Jersey 24s Carded",99000,2.12,"15 Nov","Shipped"],
+["PO-2620","USA","Interloop","Rib 1x1 220 GSM",58000,3.48,"22 Nov","In Production"],
+["PO-2621","Netherlands","Al-Karam","Canvas 10x10 / 84x28",91000,2.09,"28 Nov","Booked"],
+["PO-2617","Italy","Nishat Mills","Satin 60x60 / 173x120",64000,2.87,"19 Nov","In Production"],
+["PO-2627","France","Interloop","Interlock 40s",47000,3.71,"23 Nov","In Production"],
+["PO-2626","Australia","Nishat Mills","Duck Canvas 7x7",66500,2.58,"30 Nov","Booked"],
+["PO-2628","Saudi Arabia","Gul Ahmed","Voile 60x60",134000,1.24,"16 Nov","Shipped"],
+["PO-2615","France","Sapphire","Oxford 40x40",87500,1.76,"27 Nov","Booked"]
+].map(a=>({po:a[0],country:a[1],mill:a[2],fabric:a[3],qty:a[4],rate:a[5],date:a[6],status:a[7]}));
+
+const MILL_COLORS={"Nishat Mills":"#22d3ee","Gul Ahmed":"#38bdf8","Soorty":"#818cf8","Artistic Milliners":"#a78bfa","Al-Karam":"#f472b6","Masood Textile":"#fbbf24","Sapphire":"#34d399","Interloop":"#94a3b8"};
+const STATUS_COLORS={"Shipped":"#34d399","In Production":"#fbbf24","Booked":"#22d3ee"};
+const el=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const fob=x=>x.qty*x.rate;
+const fmtMoneyM=v=>v>=1000000?"$"+(v/1000000).toFixed(2)+"M":"$"+fmt(v/1000)+"K";
+const fmtQtyM=v=>v>=1000000?(v/1000000).toFixed(2)+"M  m":fmt(v/1000)+"K  m";
+let statusFilter="All",metric="fob",sortKey="fob",sortDir=-1;
+
+[...new Set(DATA.map(x=>x.mill))].sort().forEach(m=>{
+const o=document.createElement("option");o.value=m;o.textContent=m;el("mill").appendChild(o);
+});
+function setStatus(s){statusFilter=s;render()}
+function setMetric(m){metric=m;render()}
+function setMill(m){el("mill").value=el("mill").value===m?"":m;render()}
+function setSort(k){
+if(sortKey===k)sortDir*=-1;
+else{sortKey=k;sortDir=k==="mill"?1:-1}
+render();
+}
+function filtered(ignore){
+const text=el("q").value.toLowerCase();
+return DATA.filter(x=>
+(ignore==="mill"||!el("mill").value||x.mill===el("mill").value)&&
+(ignore==="status"||statusFilter==="All"||x.status===statusFilter)&&
+(x.po+" "+x.country+" "+x.mill+" "+x.fabric+" "+x.status).toLowerCase().includes(text));
+}
+function render(){
+document.querySelectorAll("[data-status]").forEach(b=>b.classList.toggle("active",b.dataset.status===statusFilter));
+document.querySelectorAll("[data-metric]").forEach(b=>b.classList.toggle("active",b.dataset.metric===metric));
+document.querySelectorAll("[data-sort]").forEach(b=>b.classList.toggle("active",b.dataset.sort===sortKey));
+
+const rows=filtered("");
+const qty=rows.reduce((s,x)=>s+x.qty,0);
+const amt=rows.reduce((s,x)=>s+fob(x),0);
+el("kFob").textContent=fmtMoneyM(amt);
+el("kFobSub").textContent="$"+fmt(amt);
+el("kQty").textContent=fmtQtyM(qty);
+el("kQtySub").textContent=fmt(qty)+" meters";
+el("kMills").textContent=new Set(rows.map(x=>x.mill)).size;
+el("kOrders").textContent=rows.length+" orders in view";
+el("kAvg").textContent="$"+(qty?(amt/qty).toFixed(2):"0.00");
+
+const millMap={};
+filtered("mill").forEach(x=>millMap[x.mill]=(millMap[x.mill]||0)+(metric==="fob"?fob(x):x.qty));
+const millEntries=Object.entries(millMap).sort((a,b)=>b[1]-a[1]);
+const step=metric==="fob"?200000:100000;
+const axisMax=Math.max(step,Math.ceil(Math.max(...Object.values(millMap),0)/step)*step);
+el("millChart").innerHTML=millEntries.map(function(e){
+const m=e[0],v=e[1];
+return '<div class="barRow" onclick="setMill(\''+m+'\')" title="'+m+'">'
++'<div class="barLabel">'+m+'</div><div class="track"><div class="bar" style="width:'+(v/axisMax*100)+'%;background:'+MILL_COLORS[m]+'"></div></div></div>';
+}).join("")||'<div class="empty">No data</div>';
+let axisHtml="";
+for(let v=0;v<=axisMax;v+=step)axisHtml+="<span>"+(metric==="fob"?"$":"")+(v/1000)+"K</span>";
+el("axis").innerHTML=axisHtml;
+
+const statusRows=filtered("status");
+const statusTotal=statusRows.reduce((s,x)=>s+fob(x),0);
+const statusEntries=Object.keys(STATUS_COLORS).map(s=>[s,statusRows.filter(x=>x.status===s).reduce((sum,x)=>sum+fob(x),0)]);
+let start=0;const parts=[];
+statusEntries.forEach(function(e){
+const s=e[0],v=e[1];
+const p=statusTotal?v/statusTotal*100:0;
+if(p>0)parts.push(STATUS_COLORS[s]+" "+start+"% "+Math.max(start,start+p-0.6)+"%");
+start+=p;
+});
+el("donut").style.background=parts.length?"conic-gradient("+parts.join(",")+")":"#1f2937";
+el("donutTotal").textContent=fmtMoneyM(statusTotal);
+el("legend").innerHTML=statusEntries.map(function(e){
+const s=e[0],v=e[1];
+return '<div class="legendRow"><span class="swatch" style="background:'+STATUS_COLORS[s]+'"></span><span>'+s+'</span><span class="legendAmt">'+fmtMoneyM(v)+'</span><span class="legendPct">'+(statusTotal?Math.round(v/statusTotal*100):0)+'%</span></div>';
+}).join("");
+
+const biggest=rows.length?rows.reduce((a,b)=>fob(b)>fob(a)?b:a):null;
+el("insight").innerHTML=biggest?
+'<span class="arrow">&#8599;</span>Sab se bara order: <b>'+biggest.po+'</b> &middot; '+biggest.mill+' &middot; <b>$'+fmt(fob(biggest))+'</b>':
+'Koi order nahi mila.';
+
+const sorted=[...rows].sort((a,b)=>{
+if(sortKey==="mill")return a.mill.localeCompare(b.mill)*sortDir;
+const av=sortKey==="fob"?fob(a):a[sortKey];
+const bv=sortKey==="fob"?fob(b):b[sortKey];
+return (av-bv)*sortDir;
+});
+el("orderCount").textContent=rows.length+" / "+DATA.length;
+el("orders").innerHTML=sorted.map(function(x){
+const cls=x.status==="Shipped"?"shipped":x.status==="Booked"?"booked":"production";
+const icon=x.status==="Shipped"?"&#9972;":x.status==="Booked"?"&#9636;":"&#9881;";
+return '<div class="order">'
++'<div class="orderTop"><div>'
++'<div class="po">'+x.po+' &nbsp;&middot;&nbsp; '+x.country+'</div>'
++'<div class="millName">'+x.mill+'</div><div class="fabric">'+x.fabric+'</div>'
++'</div><div class="amountBox"><div class="amount">$'+fmt(fob(x))+'</div><div class="fobLabel">FOB</div></div></div>'
++'<div class="stats">'
++'<div class="stat"><b>'+Math.round(x.qty/1000)+'K &nbsp;m</b><span>Qty</span></div>'
++'<div class="stat"><b>$'+x.rate.toFixed(2)+'</b><span>Rate / m</span></div>'
++'<div class="stat"><b>'+x.date+'</b><span>Ship date</span></div>'
++'</div>'
++'<span class="status '+cls+'">'+icon+'&nbsp; '+x.status+'</span>'
++'</div>';
+}).join("")||'<div class="empty">Koi order nahi mila</div>';
+el("footerTotal").innerHTML=
+'Total: <b>$'+fmt(amt)+'</b> &nbsp;&middot;&nbsp; '+fmtQtyM(qty)+' &nbsp;&middot;&nbsp; avg $'+(qty?(amt/qty).toFixed(2):"0.00")+'/m';
+}
+el("q").addEventListener("input",render);
+el("mill").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
